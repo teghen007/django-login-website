@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-body text-center">
+                <h1 class="card-title text-primary mb-4">Welcome to Our Website</h1>
+                
+                {% if user.is_authenticated %}
+                    <div class="alert alert-success">
+                        <h4>Hello, {{ user.username }}!</h4>
+                        <p class="mb-0">You are successfully logged in.</p>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="card border-primary">
+                                <div class="card-body">
+                                    <h5 class="card-title">Profile</h5>
+                                    <p class="card-text">Manage your account settings and profile information.</p>
+                                    <a href="{% url 'profile' %}" class="btn btn-primary">View Profile</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-success">
+                                <div class="card-body">
+                                    <h5 class="card-title">Dashboard</h5>
+                                    <p class="card-text">View your personalized dashboard and statistics.</p>
+                                    <button class="btn btn-success" disabled>Coming Soon</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="alert alert-info">
+                        <h4>Get Started</h4>
+                        <p class="mb-3">Please log in or create an account to access all features.</p>
+                        <div class="d-grid gap-2 d-md-block">
+                            <a href="{% url 'login' %}" class="btn btn-primary btn-lg me-md-2">Login</a>
+                            <a href="{% url 'signup' %}" class="btn btn-success btn-lg">Sign Up</a>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
